@@ -1,0 +1,17 @@
+{
+  "area_sqft": 0.4731,
+  "location_rating": 0.3714,
+  "property_age": 0.0549,
+  "distance_to_city_center": 0.0455,
+  "loc_Visakhapatnam": 0.006,
+  "facility_score": 0.0058,
+  "loc_Mumbai": 0.0058,
+  "property_condition_encoded": 0.0041,
+  "amenity_score": 0.0032,
+  "nearby_transport": 0.003,
+  "nearby_schools": 0.0029,
+  "nearby_markets": 0.0028,
+  "loc_Secunderabad": 0.0026,
+  "bedrooms": 0.0025,
+  "nearby_hospitals": 0.0024
+}

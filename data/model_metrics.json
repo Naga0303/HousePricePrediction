@@ -1,0 +1,17 @@
+{
+  "Linear Regression": {
+    "r2_score": 0.8659,
+    "mae": 1413055.5,
+    "rmse": 1816458.1
+  },
+  "Decision Tree": {
+    "r2_score": 0.8607,
+    "mae": 1313775.66,
+    "rmse": 1851156.25
+  },
+  "Random Forest": {
+    "r2_score": 0.9398,
+    "mae": 885151.1,
+    "rmse": 1216557.24
+  }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction System</title>
+    <meta name="description"
+        content="Predict house prices in Telangana, Andhra Pradesh and other Indian cities using Machine Learning">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-title">House Price Predictor</span>
+        </div>
+        <div class="nav-right">
+            <span class="user-badge">👋 {{ user.name }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>🏠 House Price <span class="gradient-text">Prediction System</span></h1>
+            <p>Predict property prices across Telangana, Andhra Pradesh & major Indian cities using advanced Machine
+                Learning algorithms.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ═══════════════════ PREDICTION SECTION ═══════════════════ -->
+        <section class="section" id="predict-section">
+            <div class="section-header">
+                <h2>🔮 Predict House Price</h2>
+                <p>Enter house details to get an instant ML-powered price prediction</p>
+            </div>
+
+            <div class="prediction-grid">
+                <!-- ── INPUT FORM ── -->
+                <div class="card form-card">
+                    <form id="predictForm">
+                        <div class="form-section-title">📐 Basic Details</div>
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label>Area (sq.ft)</label>
+                                <input type="number" id="area_sqft" value="1500" min="300" max="10000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Bedrooms</label>
+                                <select id="bedrooms">
+                                    <option value="1">1 BHK</option>
+                                    <option value="2">2 BHK</option>
+                                    <option value="3" selected>3 BHK</option>
+                                    <option value="4">4 BHK</option>
+                                    <option value="5">5 BHK</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Bathrooms</label>
+                                <select id="bathrooms">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">📍 Location & Age</div>
+                        <div class="form-row-3">
+                            <div class="form-group">
+                                <label>Location</label>
+                                <select id="location">
+                                    {% for loc in locations %}
+                                    <option value="{{ loc }}" {% if loc=='Hyderabad' %}selected{% endif %}>{{ loc }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Distance to City (km)</label>
+                                <input type="number" id="distance_to_city_center" value="10" min="0.5" max="50"
+                                    step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Property Age (years)</label>
+                                <input type="number" id="property_age" value="5" min="0" max="60">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">🏥 Nearby Facilities</div>
+                        <div class="form-row-4">
+                            <div class="form-group">
+                                <label>Schools</label>
+                                <input type="number" id="nearby_schools" value="2" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Hospitals</label>
+                                <input type="number" id="nearby_hospitals" value="1" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Transport</label>
+                                <input type="number" id="nearby_transport" value="3" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Markets</label>
+                                <input type="number" id="nearby_markets" value="2" min="0" max="10">
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">🏢 Amenities</div>
+                        <div class="amenity-grid">
+                            <label class="amenity-checkbox">
+                                <input type="checkbox" id="has_parking" checked>
+                                <span class="amenity-label">🅿️ Parking</span>
+                            </label>
+                            <label class="amenity-checkbox">
+                                <input type="checkbox" id="has_lift">
+                                <span class="amenity-label">🛗 Lift</span>
+                            </label>
+                            <label class="amenity-checkbox">
+                                <input type="checkbox" id="has_security" checked>
+                                <span class="amenity-label">🔒 Security</span>
+                            </label>
+                            <label class="amenity-checkbox">
+                                <input type="checkbox" id="has_gym">
+                                <span class="amenity-label">💪 Gym</span>
+                            </label>
+                            <label class="amenity-checkbox">
+                                <input type="checkbox" id="has_garden">
+                                <span class="amenity-label">🌳 Garden</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="predict-btn" id="predictBtn">
+                            <span class="btn-text">🔮 Predict Price</span>
+                            <span class="btn-loading" style="display:none;">⏳ Predicting...</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ── RESULTS PANEL ── -->
+                <div class="card result-card" id="resultCard">
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <div class="placeholder-icon">🏡</div>
+                        <p>Enter house details and click<br>"Predict Price" to see results</p>
+                    </div>
+                    <div class="result-content" id="resultContent" style="display:none;">
+                        <div class="price-display">
+                            <span class="price-label">Predicted Price</span>
+                            <span class="price-value" id="predictedPrice">₹0</span>
+                            <span class="price-badge" id="priceBadge">Medium</span>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="factors-title">📊 Key Factors</div>
+                        <ul class="factors-list" id="factorsList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ DASHBOARD TABS ═══════════════════ -->
+        <section class="section" id="dashboard-section">
+            <div class="section-header">
+                <h2>📊 Analytics Dashboard</h2>
+                <p>Explore data insights, model performance, and price trends</p>
+            </div>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="feature-importance">📈 Feature Impact</button>
+                <button class="tab-btn" data-tab="location-comparison">📍 Location Prices</button>
+                <button class="tab-btn" data-tab="model-metrics">🤖 Model Performance</button>
+                <button class="tab-btn" data-tab="price-trends">📉 Price Trends</button>
+                <button class="tab-btn" data-tab="best-area">💡 Best Area</button>
+                <button class="tab-btn" data-tab="history">📝 History</button>
+            </div>
+
+            <!-- Feature Importance Tab -->
+            <div class="tab-content active" id="tab-feature-importance">
+                <div class="card chart-card">
+                    <h3>Feature Importance — What Affects House Price Most?</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="featureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Comparison Tab -->
+            <div class="tab-content" id="tab-location-comparison">
+                <div class="card chart-card">
+                    <h3>Average House Price by Location</h3>
+                    <div class="chart-wrapper chart-wrapper-tall">
+                        <canvas id="locationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Metrics Tab -->
+            <div class="tab-content" id="tab-model-metrics">
+                <div class="card chart-card">
+                    <h3>Model Performance Comparison</h3>
+                    <div class="metrics-grid" id="metricsGrid"></div>
+                    <div class="chart-wrapper">
+                        <canvas id="metricsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Trends Tab -->
+            <div class="tab-content" id="tab-price-trends">
+                <div class="card chart-card">
+                    <h3>Price Trends</h3>
+                    <div class="chart-row">
+                        <div class="chart-half">
+                            <h4>Price vs Area (sq.ft)</h4>
+                            <canvas id="areaTrendChart"></canvas>
+                        </div>
+                        <div class="chart-half">
+                            <h4>Price vs Bedrooms</h4>
+                            <canvas id="bedroomTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Area Tab -->
+            <div class="tab-content" id="tab-best-area">
+                <div class="card chart-card">
+                    <h3>💡 Find Best Area for Your Budget</h3>
+                    <div class="budget-input-row">
+                        <div class="form-group">
+                            <label>Your Budget (₹)</label>
+                            <input type="number" id="budgetInput" value="5000000" min="500000" step="100000">
+                        </div>
+                        <button class="suggest-btn" id="suggestBtn">🔍 Find Areas</button>
+                    </div>
+                    <div class="suggestions-grid" id="suggestionsGrid">
+                        <p class="suggestion-placeholder">Enter your budget and click "Find Areas" to get suggestions
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="tab-history">
+                <div class="card chart-card">
+                    <h3>📝 Prediction History</h3>
+                    <div class="history-table-wrap">
+                        <table class="history-table" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Location</th>
+                                    <th>Area (sq.ft)</th>
+                                    <th>Bedrooms</th>
+                                    <th>Predicted Price</th>
+                                    <th>Category</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody">
+                                <tr>
+                                    <td colspan="6" class="empty-row">No predictions yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+        <p>🏠 House Price Prediction System — Built with Machine Learning & ❤️</p>
+        <p class="footer-sub">Linear Regression • Decision Tree • Random Forest • XGBoost</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

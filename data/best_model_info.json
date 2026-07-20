@@ -1,0 +1,6 @@
+{
+  "name": "Random Forest",
+  "r2_score": 0.9398,
+  "mae": 885151.1,
+  "rmse": 1216557.24
+}
