@@ -177,4 +177,4 @@ This is an academic mini-project demonstrating:
 - User authentication
 - Data visualization
 
-**Made with ❤️ using Python, Flask, scikit-learn, XGBoost & Chart.js**
+**Made with using Python, Flask, scikit-learn, XGBoost & Chart.js**
